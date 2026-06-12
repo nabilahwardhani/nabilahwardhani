@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nabilah Kusuma Wardhani — Health Communication & Journalism</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1A1F2E; --paper: #F7F3EC; --linen: #EDE8DF;
+      --amber: #C8733A; --sage: #8FA89C; --muted: #6B7280; --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--paper); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 5vw; display: flex; justify-content: space-between; align-items: center; background: rgba(26,31,46,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(247,243,236,0.08); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.02em; color: var(--paper); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--amber); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 5vw 8vh; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 35%, rgba(200,115,58,0.13) 0%, transparent 55%), radial-gradient(ellipse at 15% 75%, rgba(143,168,156,0.09) 0%, transparent 50%); }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); margin-bottom: 1.5rem; }
+    .hero-headline { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem,7vw,6rem); line-height: 1.08; font-weight: 700; max-width: 18ch; margin-bottom: 2rem; }
+    .typewriter-wrap { display: block; overflow: hidden; }
+    .typewriter-line { color: var(--amber); font-style: italic; font-weight: 400; display: inline-block; border-right: 2px solid var(--amber); white-space: nowrap; overflow: hidden; width: 0; animation: type 2.6s steps(38,end) 0.6s forwards, blink 0.75s step-end 3.2s infinite; }
+    @keyframes type { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .hero-desc { font-size: 1.05rem; color: var(--sage); max-width: 54ch; margin-bottom: 2.5rem; line-height: 1.85; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { padding: 0.75rem 1.75rem; font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; cursor: pointer; display: inline-block; }
+    .btn-primary { background: var(--amber); color: var(--white); border: 1px solid var(--amber); }
+    .btn-primary:hover { background: transparent; color: var(--amber); }
+    .btn-outline { background: transparent; color: var(--paper); border: 1px solid rgba(247,243,236,0.3); }
+    .btn-outline:hover { border-color: var(--paper); }
+    .hero-scroll { position: absolute; bottom: 2.5rem; right: 5vw; font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; display: flex; align-items: center; gap: 0.75rem; }
+    .hero-scroll::after { content: ''; width: 1px; height: 40px; background: var(--muted); display: block; }
+
+    /* SECTIONS */
+    section { padding: 7rem 5vw; }
+    .section-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 3rem; display: flex; align-items: center; gap: 1.5rem; }
+    .section-eyebrow::after { content: ''; flex: 1; max-width: 80px; height: 1px; background: var(--amber); opacity: 0.4; }
+
+    /* ABOUT */
+    #about { background: var(--linen); color: var(--ink); }
+    .about-layout { display: grid; grid-template-columns: 280px 1fr; gap: 6rem; align-items: start; }
+    .about-bio { font-size: 0.97rem; line-height: 1.9; color: #3A3F4E; margin-bottom: 1rem; }
+    .about-bio:last-of-type { margin-bottom: 0; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+    .tag { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.85rem; background: rgba(200,115,58,0.1); color: var(--amber); border: 1px solid rgba(200,115,58,0.28); border-radius: 2px; }
+
+    /* ABOUT sidebar blocks */
+    .about-block { margin-bottom: 2.5rem; }
+    .about-block:last-child { margin-bottom: 0; }
+    .about-block-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(26,31,46,0.15);
+    }
+    .about-entry { display: flex; flex-direction: column; margin-bottom: 0.85rem; }
+    .about-entry:last-child { margin-bottom: 0; }
+    .about-entry-main { font-size: 0.9rem; color: var(--ink); line-height: 1.5; font-weight: 400; }
+    .about-entry-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.1rem; line-height: 1.45; }
+    .about-entry-badge {
+      display: inline-block; margin-top: 0.25rem;
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      padding: 0.2rem 0.55rem; border-radius: 2px;
+      background: rgba(200,115,58,0.1); color: var(--amber);
+      border: 1px solid rgba(200,115,58,0.25);
+    }
+    @media (max-width: 768px) { .about-layout { grid-template-columns: 1fr; gap: 3rem; } }
+
+    /* PORTFOLIO */
+    #work { background: var(--ink); }
+    .beat-tabs { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 3rem; border-bottom: 1px solid rgba(247,243,236,0.08); }
+    .beat-tab { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.8rem 1.25rem; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; transition: all 0.2s; background: none; border-top: none; border-left: none; border-right: none; white-space: nowrap; }
+    .beat-tab:hover { color: var(--paper); }
+    .beat-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+    .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px,1fr)); gap: 1.25rem; }
+    .work-card { background: rgba(247,243,236,0.03); border: 1px solid rgba(247,243,236,0.07); border-radius: 4px; padding: 1.6rem; transition: border-color 0.25s, transform 0.25s; text-decoration: none; display: block; color: inherit; position: relative; }
+    .work-card:hover { transform: translateY(-3px); }
+    .work-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; border-radius: 4px 0 0 4px; }
+    .work-card[data-beat="journalism"]::before       { background: #C8733A; }
+    .work-card[data-beat="health-comm"]::before      { background: #8FA89C; }
+    .work-card[data-beat="content-strategy"]::before { background: #6B8FC9; }
+    .work-card[data-beat="content-writer"]::before   { background: #B85C6E; }
+    .work-card[data-beat="social"]::before            { background: #9B7DC8; }
+    .work-card[data-beat="research"]::before          { background: #4EA87A; }
+    .work-card[data-beat="journalism"]:hover       { border-color: rgba(200,115,58,0.4); }
+    .work-card[data-beat="health-comm"]:hover      { border-color: rgba(143,168,156,0.4); }
+    .work-card[data-beat="content-strategy"]:hover { border-color: rgba(107,143,201,0.4); }
+    .work-card[data-beat="content-writer"]:hover   { border-color: rgba(184,92,110,0.4); }
+    .work-card[data-beat="social"]:hover            { border-color: rgba(155,125,200,0.4); }
+    .work-card[data-beat="research"]:hover          { border-color: rgba(78,168,122,0.4); }
+    .card-beat { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+    .work-card[data-beat="journalism"]       .card-beat { color: #C8733A; }
+    .work-card[data-beat="health-comm"]      .card-beat { color: #8FA89C; }
+    .work-card[data-beat="content-strategy"] .card-beat { color: #6B8FC9; }
+    .work-card[data-beat="content-writer"]   .card-beat { color: #B85C6E; }
+    .work-card[data-beat="social"]            .card-beat { color: #9B7DC8; }
+    .work-card[data-beat="research"]          .card-beat { color: #4EA87A; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.65rem; color: var(--paper); }
+    .card-desc { font-size: 0.85rem; color: var(--sage); line-height: 1.7; margin-bottom: 1.1rem; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .card-pub { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; }
+    .card-pub .arrow { color: var(--amber); }
+    .card-format { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 2px; background: rgba(247,243,236,0.06); color: var(--muted); }
+    .hidden { display: none !important; }
+
+    /* TEACHING */
+    #teaching { background: rgba(107,143,201,0.05); }
+    .teaching-card { background: rgba(247,243,236,0.03); border: 1px solid rgba(247,243,236,0.08); border-radius: 4px; padding: 1.75rem; margin-bottom: 1.25rem; border-left: 3px solid #6B8FC9; }
+    .teaching-course { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--paper); }
+    .teaching-meta { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; color: #6B8FC9; margin-bottom: 0.75rem; }
+    .teaching-desc { font-size: 0.86rem; color: var(--sage); line-height: 1.75; }
+    .teaching-supervisor { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--muted); margin-top: 0.6rem; }
+
+    /* RESEARCH INTERESTS */
+    #research { background: rgba(143,168,156,0.05); }
+    .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+    .ri-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(247,243,236,0.1); }
+    .ri-item { display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.9rem 0; border-bottom: 1px solid rgba(247,243,236,0.05); }
+    .ri-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; margin-top: 0.1rem; }
+    .ri-icon.skill { background: rgba(143,168,156,0.15); color: #8FA89C; }
+    .ri-icon.topic { background: rgba(200,115,58,0.12); color: #C8733A; }
+    .ri-label { font-size: 0.9rem; color: var(--paper); line-height: 1.5; }
+    .ri-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .pres-list { display: flex; flex-direction: column; gap: 1rem; }
+    .pres-item { display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem; padding: 1.5rem; border-radius: 4px; background: rgba(247,243,236,0.03); border: 1px solid rgba(247,243,236,0.07); transition: border-color 0.2s; }
+    .pres-item:hover { border-color: rgba(143,168,156,0.3); }
+    .pres-year { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--sage); padding-top: 0.15rem; text-align: right; border-right: 1px solid rgba(247,243,236,0.1); padding-right: 1.5rem; }
+    .pres-title { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.35rem; }
+    .pres-venue { font-size: 0.8rem; color: var(--sage); margin-bottom: 0.6rem; }
+    .pres-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .ptag { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 2px; color: var(--sage); }
+    .ptag.upcoming { background: rgba(200,115,58,0.12); color: var(--amber); border: 1px solid rgba(200,115,58,0.25); }
+    .ptag.oral { background: rgba(143,168,156,0.12); color: #8FA89C; }
+    .ptag.default { background: rgba(143,168,156,0.08); }
+
+    /* CONTACT */
+    #contact { background: var(--paper); color: var(--ink); text-align: center; }
+    .contact-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3.8rem); line-height: 1.1; margin-bottom: 1.5rem; }
+    .contact-title em { color: var(--amber); font-style: italic; }
+    .contact-desc { color: var(--muted); font-size: 0.97rem; max-width: 46ch; margin: 0 auto 3rem; line-height: 1.85; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .contact-link { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 0.7rem 1.4rem; border: 1px solid rgba(26,31,46,0.2); border-radius: 2px; transition: all 0.2s; }
+    .contact-link:hover { background: var(--ink); color: var(--paper); }
+    .footer-line { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(26,31,46,0.1); font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--ink); font-weight: 500; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid, .research-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .pres-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .pres-year { text-align: left; border-right: none; border-bottom: 1px solid rgba(247,243,236,0.1); padding-right: 0; padding-bottom: 0.5rem; }
+      section { padding: 5rem 5vw; }
+      .beat-tab { padding: 0.75rem 0.85rem; font-size: 0.62rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typewriter-line { animation: none; width: auto; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Nabilah K. Wardhani</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Portfolio</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div style="position:relative;z-index:1;">
+      <p class="hero-eyebrow">DDS · MSPH · Health Communication &amp; Journalism</p>
+      <h1 class="hero-headline">
+        Health communications<br>
+        <span class="typewriter-wrap">
+          <span class="typewriter-line">specialist &amp; medical writer.</span>
+        </span>
+      </h1>
+      <p class="hero-desc">
+        Experience translating clinical, dental, and public health topics into clear, audience-centered content.
+        Skilled in digital health marketing, behavior change communication, social media strategy, medical storytelling, and research translation.
+        Published in <em style="color:var(--paper);">Think Global Health</em> and <em style="color:var(--paper);">The Jakarta Post</em>.
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View Portfolio</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <span class="hero-scroll">Scroll</span>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-eyebrow">About</p>
+    <div class="about-layout">
+
+      <!-- LEFT: sidebar with Education & Experience -->
+      <div>
+
+        <div class="about-block">
+          <div class="about-block-title">Education</div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Johns Hopkins Bloomberg School of Public Health · Baltimore, MD</span>
+            <span class="about-entry-sub">MSPH, Health Education &amp; Health Communication, May 2026</span>
+            <span class="about-entry-sub">GPA: 3.90</span>
+            <span class="about-entry-badge">Indonesia Endowment Fund (LPDP) Scholar</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Universitas Brawijaya · Malang, Indonesia</span>
+            <span class="about-entry-sub">Doctor of Dental Surgery (DDS), Sep 2022</span>
+            <span class="about-entry-sub">GPA: 3.75 · Dean's List · Most Outstanding Student, Faculty of Dentistry</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">University of Connecticut · Hartford, CT</span>
+            <span class="about-entry-sub">YSEALI Academic Fellowship, Social Entrepreneurship &amp; Economic Development, Dec 2022</span>
+            <span class="about-entry-badge">U.S. Department of State</span>
+          </div>
+        </div>
+
+        <div class="about-block">
+          <div class="about-block-title">Experience</div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Tobacco &amp; Cannabis Marketing Research Assistant</span>
+            <span class="about-entry-sub">TARGET (Tobacco Advertising Research: Geographies, Expenditures, Themes) · JHU BSPH · Oct 2024–May 2026</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Communication Research Assistant</span>
+            <span class="about-entry-sub">Epidemiology Dept., JHU Bloomberg School of Public Health · Oct 2025–May 2026</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Research Assistant</span>
+            <span class="about-entry-sub">Institute for Global Tobacco Control, JHU BSPH · Oct 2025–May 2026</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Teaching Assistant (×3 courses)</span>
+            <span class="about-entry-sub">JHU Health, Behavior &amp; Society Dept. · Oct 2025–Mar 2026</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Health Communications Specialist &amp; Content Writer</span>
+            <span class="about-entry-sub">Tumbuh Sehat, Healthcare Branding &amp; Marketing · Dec 2022–Present</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Co-Founder &amp; Product &amp; Content Marketing Manager</span>
+            <span class="about-entry-sub">Umeds, Health Education Startup · Sep 2020–Jul 2022</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Co-Founder</span>
+            <span class="about-entry-sub">Kiddos Smile, Dental Public Health Social Enterprise · Oct 2021–Aug 2024</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">General Dentist</span>
+            <span class="about-entry-sub">Indonesia Ministry of Health · May–Nov 2023</span>
+          </div>
+        </div>
+
+        <div class="about-block">
+          <div class="about-block-title">Recognition</div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">YSEALI Academic Fellow</span>
+            <span class="about-entry-sub">U.S. Department of State</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Indonesia Endowment Fund (LPDP) Scholar</span>
+            <span class="about-entry-sub">Indonesian Government Scholarship Awardee</span>
+          </div>
+
+          <div class="about-entry">
+            <span class="about-entry-main">Most Outstanding Student</span>
+            <span class="about-entry-sub">Faculty of Dentistry, Universitas Brawijaya</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: bio text -->
+      <div>
+        <p class="about-bio">
+          I'm a health communications specialist and medical writer with an MSPH in Health Education and Communication from Johns Hopkins Bloomberg School of Public Health (2026, GPA 3.90), on an Indonesia Endowment Fund (LPDP) scholarship. Before Hopkins, I completed a Doctor of Dental Surgery at Universitas Brawijaya — graduating as the Most Outstanding Student in the Faculty of Dentistry.
+        </p>
+        <p class="about-bio">
+          My research background covers tobacco and cannabis marketing, with work conducted in both Indonesia and the United States — and interests that extend to tobacco control globally. At Hopkins, I coded 1,680 cannabis product listings for marketing and health claims, contributed to focus group research on youth-targeted e-cigarette advertising, and built Power BI dashboards to present findings at APHA.
+        </p>
+        <p class="about-bio">
+          I'm drawn to the space where communication theory meets real health problems — particularly tobacco control, dental public health, and NCD (non-communicable disease) prevention in lower-resource settings.
+        </p>
+        <p class="about-bio">
+          I've written for <em>Think Global Health</em> and <em>The Jakarta Post</em>, co-founded <strong>Umeds</strong> (a dental health education startup), and started <strong>Kiddos Smile</strong>, a dental public health program for children supported by the U.S. Department of State.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Health Communication</span>
+          <span class="tag">Behavior Change</span>
+          <span class="tag">Tobacco Control</span>
+          <span class="tag">Qualitative Research</span>
+          <span class="tag">Dental Public Health</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Journalism</span>
+          <span class="tag">Global Health</span>
+          <span class="tag">Indonesia</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="work">
+    <p class="section-eyebrow">Portfolio</p>
+    <div class="beat-tabs">
+      <button class="beat-tab active" onclick="filterWork('all',this)">All</button>
+      <button class="beat-tab" onclick="filterWork('journalism',this)">Journalism &amp; Advocacy</button>
+      <button class="beat-tab" onclick="filterWork('health-comm',this)">Health Communication</button>
+      <button class="beat-tab" onclick="filterWork('content-strategy',this)">Content Strategy</button>
+      <button class="beat-tab" onclick="filterWork('content-writer',this)">Content Writing</button>
+      <button class="beat-tab" onclick="filterWork('social',this)">Social Enterprise</button>
+      <button class="beat-tab" onclick="filterWork('research',this)">Research</button>
+    </div>
+    <div class="work-grid">
+
+      <!-- JOURNALISM & ADVOCACY -->
+      <a href="https://www.thinkglobalhealth.org/article/indonesias-move-eliminate-malaria" target="_blank" class="work-card" data-beat="journalism">
+        <div class="card-beat">Journalism &amp; Advocacy</div>
+        <div class="card-title">Indonesia's Move to Eliminate Malaria</div>
+        <div class="card-desc">A reported piece on Indonesia's malaria elimination push — what the targets are, where the gaps are, and whether the health system is set up to close them.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Think Global Health</div>
+          <span class="card-format">Article</span>
+        </div>
+      </a>
+
+      <a href="https://www.thejakartapost.com/opinion/2023/03/18/oral-health-has-been-long-neglected-this-should-change" target="_blank" class="work-card" data-beat="journalism">
+        <div class="card-beat">Journalism &amp; Advocacy</div>
+        <div class="card-title">Oral Health Has Been Long Neglected. This Should Change.</div>
+        <div class="card-desc">An op-ed on why oral health keeps getting left out of Indonesia's health policy agenda — and why that needs to change.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> The Jakarta Post</div>
+          <span class="card-format">Op-ed</span>
+        </div>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1C5u-OaTvRzHEzmj3meKfcoMtAxAxwuAF/view?usp=sharing" target="_blank" class="work-card" data-beat="journalism">
+        <div class="card-beat">Journalism &amp; Advocacy</div>
+        <div class="card-title">Media Advocacy for Tobacco Prevention in Maryland</div>
+        <div class="card-desc">Communication materials built to advocate for tobacco prevention funding in Maryland — taking research evidence and turning it into messaging that can actually move policymakers.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> JHU Bloomberg School of Public Health</div>
+          <span class="card-format">Media Advocacy</span>
+          <span class="card-format">Policy Brief</span>
+        </div>
+      </a>
+
+      <!-- HEALTH COMMUNICATION -->
+      <a href="https://app.powerbi.com/view?r=eyJrIjoiYTY2NmMxZWYtNzZiZS00Nzk1LTgzNzMtNGIxZWU2M2M5NTg3IiwidCI6IjlmYTRmNDM4LWIxZTYtNDczYi04MDNmLTg2ZjhhZWRmMGRlYyIsImMiOjF9" target="_blank" class="work-card" data-beat="health-comm">
+        <div class="card-beat">Health Communication</div>
+        <div class="card-title">Youth Appeals and Tobacco Advertising</div>
+        <div class="card-desc">An interactive Power BI dashboard looking at how tobacco ads use youth-oriented appeals — part of broader research on tobacco marketing tactics in the U.S. and globally.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Power BI Dashboard</div>
+          <span class="card-format">Data Visualization</span>
+          <span class="card-format">Research</span>
+        </div>
+      </a>
+
+      <a href="https://app.powerbi.com/view?r=eyJrIjoiYzU5NDljMDEtNDM5NC00NWJmLTk3NzQtYTdjNzVlMTZjNjEwIiwidCI6IjlmYTRmNDM4LWIxZTYtNDczYi04MDNmLTg2ZjhhZWRmMGRlYyIsImMiOjF9" target="_blank" class="work-card" data-beat="health-comm">
+        <div class="card-beat">Health Communication</div>
+        <div class="card-title">Greenwashing in Cigarette Marketing</div>
+        <div class="card-desc">A data dashboard on how tobacco companies use environmental and sustainability language to soften their brand image — and why it matters for counter-marketing.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Power BI Dashboard</div>
+          <span class="card-format">Data Visualization</span>
+          <span class="card-format">Research</span>
+        </div>
+      </a>
+
+      <a href="https://www.linkedin.com/posts/hbs-students-recently-led-a-drink-smarter-ugcPost-7327686505131352065-8SmW/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACQE0xgBU-R7qNpqSUzoOhP2g9EfwXnbR4s" target="_blank" class="work-card" data-beat="health-comm">
+        <div class="card-beat">Health Communication</div>
+        <div class="card-title">Drink Smarter Campaign</div>
+        <div class="card-desc">A student-led health communication campaign at Hopkins — from audience research and behavior change theory to message design and rollout.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> JHU Bloomberg School of Public Health</div>
+          <span class="card-format">Campaign</span>
+        </div>
+      </a>
+
+      <!-- CONTENT STRATEGY -->
+      <a href="https://drive.google.com/file/d/1UAj1ohYMjDYxtLVia3kXZwwq5RGu2iXP/view?usp=sharing" target="_blank" class="work-card" data-beat="content-strategy">
+        <div class="card-beat">Content Strategy</div>
+        <div class="card-title">Umeds: Dental EdTech Platform</div>
+        <div class="card-desc">Co-founded Umeds during COVID-19 — led content strategy, supervised 50 interns, produced 55 dental education assets monthly, and grew Instagram by 332% over 20 months.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Umeds (Co-founder)</div>
+          <span class="card-format">Strategy</span>
+          <span class="card-format">EdTech</span>
+        </div>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1EUoLDdSLFs3gZLGagEB-diD_5Vh98UXc/view?usp=sharing" target="_blank" class="work-card" data-beat="content-strategy">
+        <div class="card-beat">Content Strategy</div>
+        <div class="card-title">APDSA Chapter — Communications &amp; Content Strategy</div>
+        <div class="card-desc">Communication strategy and content for an APDSA chapter — editorial calendar, member engagement, and event coverage.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> APDSA</div>
+          <span class="card-format">Strategy</span>
+          <span class="card-format">Editorial</span>
+        </div>
+      </a>
+
+      <a href="https://www.behance.net/gallery/152863667/Graphic-Design-and-Content-Marketing-Portfolio" target="_blank" class="work-card" data-beat="content-strategy">
+        <div class="card-beat">Content Strategy · Graphic Design</div>
+        <div class="card-title">Graphic Design &amp; Content Marketing Portfolio</div>
+        <div class="card-desc">A collection of graphic design and content marketing work — visual assets, social media content, and branded materials produced for health and dental clients.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Behance</div>
+          <span class="card-format">Graphic Design</span>
+          <span class="card-format">Content Marketing</span>
+        </div>
+      </a>
+
+      <!-- CONTENT WRITING -->
+      <a href="https://drive.google.com/file/d/1WXwLu4tayKa0FRl71xUPMqohEmhSFjIF/view?usp=share_link" target="_blank" class="work-card" data-beat="content-writer">
+        <div class="card-beat">Content Writing</div>
+        <div class="card-title">Dental &amp; Medical Content — Tumbuh Sehat</div>
+        <div class="card-desc">Social media and patient education content for 10+ dental clinic clients — up to 40 pieces a month, written to match each clinic's voice and audience while keeping the clinical information accurate.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Tumbuh Sehat, Healthcare Branding &amp; Marketing</div>
+          <span class="card-format">Medical Writing</span>
+          <span class="card-format">Social Media</span>
+        </div>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1tHEWL0rQEskyLSnV84GeQ1nkXgdAv6jt/view?usp=share_link" target="_blank" class="work-card" data-beat="content-writer">
+        <div class="card-beat">Content Writing</div>
+        <div class="card-title">Invisalign (Clear Aligner) — Patient Education Content</div>
+        <div class="card-desc">Patient-facing content on Invisalign and clear aligners, produced as part of Tumbuh Sehat's client work — balancing clinical accuracy with language that's easy for patients to act on.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Tumbuh Sehat × Invisalign</div>
+          <span class="card-format">Medical Writing</span>
+          <span class="card-format">Patient Education</span>
+        </div>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1DF0PASZzGbyOdRaJtAybgVLnL6edSnfS/view?usp=share_link" target="_blank" class="work-card" data-beat="content-writer">
+        <div class="card-beat">Content Writing</div>
+        <div class="card-title">Content Creation Flow at Tumbuh Sehat</div>
+        <div class="card-desc">A look at how content gets made at Tumbuh Sehat — the process from brief to publish, covering research, drafting, review, and delivery across multiple dental clinic accounts.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Tumbuh Sehat, Healthcare Branding &amp; Marketing</div>
+          <span class="card-format">Content Process</span>
+          <span class="card-format">Workflow</span>
+        </div>
+      </a>
+
+      <!-- SOCIAL ENTERPRISE -->
+      <a href="https://drive.google.com/file/d/1sLZgoCCHk6bwUeKH6aXjNsXRvRLQgrdF/view?usp=share_link" target="_blank" class="work-card" data-beat="social">
+        <div class="card-beat">Social Enterprise</div>
+        <div class="card-title">Kiddos Smile: Oral Health for Children</div>
+        <div class="card-desc">Built partnerships with 25 schools to run oral health education, dental screenings, and preventive care. Secured a USD 750 YSEALI grant for dental screening and fluoride application in Malang, supported by the U.S. Department of State.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Kiddos Smile (Co-founder)</div>
+          <span class="card-format">Social Enterprise</span>
+          <span class="card-format">U.S. Dept. of State</span>
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/kiddos.smile/" target="_blank" class="work-card" data-beat="social">
+        <div class="card-beat">Social Enterprise</div>
+        <div class="card-title">Kiddos Smile — Instagram</div>
+        <div class="card-desc">The Kiddos Smile Instagram — bilingual oral health content for children and caregivers, built to make dental health accessible and not scary.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> @kiddos.smile on Instagram</div>
+          <span class="card-format">Social Media</span>
+        </div>
+      </a>
+
+      <a href="https://www.umeds.id" target="_blank" class="work-card" data-beat="social">
+        <div class="card-beat">Social Enterprise</div>
+        <div class="card-title">Umeds: COVID-19 Response &amp; EdTech</div>
+        <div class="card-desc">Started during the pandemic to keep dental education going while channeling platform revenue toward PPE for frontline workers. Built from scratch — content, community, and fundraising infrastructure.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> Umeds (Co-founder)</div>
+          <span class="card-format">Social Impact</span>
+          <span class="card-format">EdTech</span>
+        </div>
+      </a>
+
+      <!-- RESEARCH -->
+      <a href="https://drive.google.com/file/d/1xnRaHORQ6herl5-3_wyqTbIuHn0vbzbX/view?usp=sharing" target="_blank" class="work-card" data-beat="research">
+        <div class="card-beat">Research — Qualitative</div>
+        <div class="card-title">Cannabis &amp; Tobacco Marketing Research</div>
+        <div class="card-desc">Coded 1,680 cannabis product listings across U.S. markets for marketing labels and health claims. Also contributed to focus group research on youth-targeted e-cigarette advertising in Indonesia. Conducted at TARGET (Tobacco Advertising Research: Geographies, Expenditures, Themes) and the Institute for Global Tobacco Control, JHU BSPH.</div>
+        <div class="card-meta">
+          <div class="card-pub"><span class="arrow">↗</span> JHU TARGET · IGTC</div>
+          <span class="card-format">Qualitative</span>
+          <span class="card-format">Data Viz</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- TEACHING -->
+  <section id="teaching">
+    <p class="section-eyebrow">Teaching Experience</p>
+    <p style="color:var(--sage);font-size:0.9rem;margin-bottom:2.5rem;max-width:60ch;">Teaching Assistant · Johns Hopkins Bloomberg School of Public Health, Health, Behavior &amp; Society Department · Baltimore, MD · Oct 2025 – Mar 2026</p>
+
+    <div class="teaching-card">
+      <div class="teaching-course">Health Literacy: Challenges &amp; Strategies for Effective Communication</div>
+      <div class="teaching-meta">TA · 25 Students · Supervisor: Dr. Suruchi Sood</div>
+      <div class="teaching-desc">Facilitated online discussions and graded assignments covering healthcare facility literacy, website literacy, and educational material literacy — helping students apply health literacy frameworks to real-world communication contexts.</div>
+    </div>
+
+    <div class="teaching-card">
+      <div class="teaching-course">Policy Interventions for Health Behavior Change</div>
+      <div class="teaching-meta">TA · 10 of 40 Students · Supervisor: Dr. Joanna Cohen</div>
+      <div class="teaching-desc">Facilitated breakout sessions and evaluated assignments covering end-to-end policy development and evaluation — guiding students through evidence-based approaches to designing and assessing behavioral health interventions.</div>
+    </div>
+
+    <div class="teaching-card">
+      <div class="teaching-course">Introduction to Persuasive Communication: Theories and Practice</div>
+      <div class="teaching-meta">TA · 15 of 45 Students · Supervisor: Dr. Meghan Moran</div>
+      <div class="teaching-desc">Guided and assessed assignments covering persuasive communication theory and health campaign application — supporting students in translating behavioral science into effective public health messaging.</div>
+    </div>
+  </section>
+
+  <!-- RESEARCH INTERESTS + PRESENTATIONS -->
+  <section id="research">
+    <p class="section-eyebrow">Research Interests &amp; Conferences</p>
+
+    <div class="research-grid">
+      <div>
+        <div class="ri-title">Core Skills</div>
+        <div class="ri-item">
+          <div class="ri-icon skill">◈</div>
+          <div>
+            <div class="ri-label">Health Communication</div>
+            <div class="ri-sub">Strategic messaging, campaign design, audience analysis, media advocacy, P-Process Health Communication Program</div>
+          </div>
+        </div>
+        <div class="ri-item">
+          <div class="ri-icon skill">◈</div>
+          <div>
+            <div class="ri-label">Behavior Change Theory</div>
+            <div class="ri-sub">Health Belief Model, Social Cognitive Theory, Theory of Planned Behavior, COM-B, Intervention Design</div>
+          </div>
+        </div>
+        <div class="ri-item">
+          <div class="ri-icon skill">◈</div>
+          <div>
+            <div class="ri-label">Qualitative Research</div>
+            <div class="ri-sub">ATLAS.ti, Interview Design, Qualitative Data Analysis, Thematic Coding</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ri-title">Topic Interests</div>
+        <div class="ri-item">
+          <div class="ri-icon topic">◆</div>
+          <div>
+            <div class="ri-label">Tobacco Control</div>
+            <div class="ri-sub">Industry marketing tactics, point-of-sale policy, counter-marketing, youth-targeted advertising — with experience in Indonesia, the United States, and broader global contexts</div>
+          </div>
+        </div>
+        <div class="ri-item">
+          <div class="ri-icon topic">◆</div>
+          <div>
+            <div class="ri-label">Dental Public Health</div>
+            <div class="ri-sub">Oral health equity, prevention communication, community programs, health system access</div>
+          </div>
+        </div>
+        <div class="ri-item">
+          <div class="ri-icon topic">◆</div>
+          <div>
+            <div class="ri-label">Global Health in Developing Countries</div>
+            <div class="ri-sub">Non-communicable disease (NCD) prevention, health systems strengthening, Indonesia, Southeast Asia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.5rem;color:var(--paper);">Conferences and Presentations</h3>
+    <div class="pres-list">
+
+      <div class="pres-item">
+        <div class="pres-year">2026<br>upcoming</div>
+        <div>
+          <div class="pres-title">American Public Health Association Annual Meeting 2026</div>
+          <div class="pres-venue">American Public Health Association — November 2026</div>
+          <div class="pres-tags">
+            <span class="ptag oral">Oral Presenter</span>
+            <span class="ptag upcoming">Upcoming</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <div class="pres-year">2026</div>
+        <div>
+          <div class="pres-title">CUGH Annual Conference</div>
+          <div class="pres-venue">Consortium of Universities for Global Health — Washington, D.C.</div>
+          <div class="pres-tags">
+            <span class="ptag default">Global Health</span>
+            <span class="ptag default">Conference</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <div class="pres-title">American Public Health Association Annual Meeting 2025</div>
+          <div class="pres-venue">American Public Health Association — Washington, DC, Nov 2025</div>
+          <div class="pres-tags">
+            <span class="ptag oral">Oral Presenter</span>
+            <span class="ptag default">Cannabis Marketing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pres-item">
+        <div class="pres-year">2025</div>
+        <div>
+          <div class="pres-title">National Conference on Health Communication, Marketing and Media</div>
+          <div class="pres-venue">Atlanta, GA — Jul 2025</div>
+          <div class="pres-tags">
+            <span class="ptag default">Poster Presenter</span>
+            <span class="ptag default">Health Communication</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-eyebrow" style="color:var(--amber);justify-content:center;">Contact</p>
+    <h2 class="contact-title">Let's make <em>something</em> meaningful.</h2>
+    <p class="contact-desc">Open to health communication roles, research collaborations, editorial commissions, and conversations about global health. Based between Jakarta and wherever the story is.</p>
+    <div class="contact-links">
+      <a href="mailto:nabilahkusumaa@gmail.com" class="contact-link">Email</a>
+      <a href="https://www.linkedin.com/in/nabilahwardhani/" target="_blank" class="contact-link">LinkedIn</a>
+      <a href="https://www.behance.net/gallery/152863667/Graphic-Design-and-Content-Marketing-Portfolio" target="_blank" class="contact-link">Behance</a>
+      <a href="https://github.com/nabilahwardhani" target="_blank" class="contact-link">GitHub</a>
+      <a href="https://docs.google.com/document/d/1Y4ev1YUn6Lm0hoJf2BBmoR5Y35EDODLu/edit?usp=sharing" target="_blank" class="contact-link">Download CV</a>
+    </div>
+    <p class="footer-line">© 2026 Nabilah Kusuma Wardhani · DDS, MSPH · Baltimore &amp; Beyond</p>
+  </section>
+
+  <script>
+    function filterWork(beat, el) {
+      document.querySelectorAll('.beat-tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(card => {
+        if (beat === 'all' || card.dataset.beat === beat) card.classList.remove('hidden');
+        else card.classList.add('hidden');
+      });
+    }
+  </script>
+
+</body>
+</html>
